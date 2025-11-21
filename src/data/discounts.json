@@ -1,0 +1,50 @@
+[
+  {
+    "id": "DSC-001",
+    "code": "SUMMER2025",
+    "type": "Percentage",
+    "value": 15,
+    "status": "Active",
+    "usage_count": 145,
+    "usage_limit": 500,
+    "start_date": "2025-06-01",
+    "end_date": "2025-08-31",
+    "min_purchase": 50
+  },
+  {
+    "id": "DSC-002",
+    "code": "WELCOME10",
+    "type": "Fixed Amount",
+    "value": 10,
+    "status": "Active",
+    "usage_count": 892,
+    "usage_limit": null,
+    "start_date": "2024-01-01",
+    "end_date": null,
+    "min_purchase": 0
+  },
+  {
+    "id": "DSC-003",
+    "code": "FLASH50",
+    "type": "Percentage",
+    "value": 50,
+    "status": "Expired",
+    "usage_count": 50,
+    "usage_limit": 50,
+    "start_date": "2025-01-01",
+    "end_date": "2025-01-02",
+    "min_purchase": 100
+  },
+  {
+    "id": "DSC-004",
+    "code": "EID_MUBARAK",
+    "type": "Percentage",
+    "value": 20,
+    "status": "Scheduled",
+    "usage_count": 0,
+    "usage_limit": 1000,
+    "start_date": "2025-04-09",
+    "end_date": "2025-04-12",
+    "min_purchase": 75
+  }
+]

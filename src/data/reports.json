@@ -1,0 +1,22 @@
+{
+  "sales_overview": [
+    { "month": "Jan", "revenue": 12500, "orders": 150 },
+    { "month": "Feb", "revenue": 15000, "orders": 180 },
+    { "month": "Mar", "revenue": 18200, "orders": 220 },
+    { "month": "Apr", "revenue": 14500, "orders": 170 },
+    { "month": "May", "revenue": 21000, "orders": 250 },
+    { "month": "Jun", "revenue": 24500, "orders": 290 }
+  ],
+  "top_products": [
+    { "name": "Royal Oud", "sales": 450, "revenue": 45000 },
+    { "name": "Musk Al Kaaba", "sales": 320, "revenue": 16000 },
+    { "name": "Amber Night", "sales": 210, "revenue": 18900 },
+    { "name": "Rose Taif", "sales": 180, "revenue": 12600 }
+  ],
+  "customer_acquisition": [
+    { "source": "Social Media", "value": 45 },
+    { "source": "Direct", "value": 25 },
+    { "source": "Search", "value": 20 },
+    { "source": "Referral", "value": 10 }
+  ]
+}

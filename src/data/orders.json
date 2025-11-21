@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ORD-7721",
+    "customer": "Ahmed Al-Sayed",
+    "email": "ahmed@example.com",
+    "amount": 450.0,
+    "status": "Completed",
+    "date": "2023-11-20",
+    "items": 3,
+    "paymentMethod": "Credit Card"
+  },
+  {
+    "id": "ORD-7722",
+    "customer": "Sarah Johnson",
+    "email": "sarah@example.com",
+    "amount": 120.0,
+    "status": "Processing",
+    "date": "2023-11-20",
+    "items": 1,
+    "paymentMethod": "PayPal"
+  },
+  {
+    "id": "ORD-7723",
+    "customer": "Mohammed Ali",
+    "email": "mohammed@example.com",
+    "amount": 890.0,
+    "status": "Pending",
+    "date": "2023-11-19",
+    "items": 5,
+    "paymentMethod": "Cash on Delivery"
+  },
+  {
+    "id": "ORD-7724",
+    "customer": "Layla Hassan",
+    "email": "layla@example.com",
+    "amount": 320.0,
+    "status": "Completed",
+    "date": "2023-11-19",
+    "items": 2,
+    "paymentMethod": "Credit Card"
+  },
+  {
+    "id": "ORD-7725",
+    "customer": "Omar Farooq",
+    "email": "omar@example.com",
+    "amount": 150.0,
+    "status": "Cancelled",
+    "date": "2023-11-18",
+    "items": 1,
+    "paymentMethod": "Credit Card"
+  }
+]

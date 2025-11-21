@@ -1,0 +1,115 @@
+{
+  "store": {
+    "name": "Oud Perfumes",
+    "email": "contact@oudperfumes.com",
+    "phone": "+966 50 123 4567",
+    "address": "Riyadh, Saudi Arabia",
+    "timezone": "Asia/Riyadh",
+    "taxRate": 15,
+    "currency": "SAR"
+  },
+  "paymentGateways": [
+    {
+      "id": "1",
+      "name": "Stripe",
+      "status": "active",
+      "testMode": false,
+      "supportedCurrencies": ["SAR", "USD", "EUR"],
+      "fee": "2.9% + $0.30"
+    },
+    {
+      "id": "2",
+      "name": "PayPal",
+      "status": "active",
+      "testMode": false,
+      "supportedCurrencies": ["SAR", "USD", "EUR", "GBP"],
+      "fee": "3.4% + $0.30"
+    },
+    {
+      "id": "3",
+      "name": "Tabby",
+      "status": "inactive",
+      "testMode": true,
+      "supportedCurrencies": ["SAR", "AED"],
+      "fee": "2.5%"
+    }
+  ],
+  "currencies": [
+    {
+      "code": "SAR",
+      "name": "Saudi Riyal",
+      "symbol": "﷼",
+      "exchangeRate": 1.0,
+      "isBase": true,
+      "status": "active"
+    },
+    {
+      "code": "USD",
+      "name": "US Dollar",
+      "symbol": "$",
+      "exchangeRate": 0.27,
+      "isBase": false,
+      "status": "active"
+    },
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "symbol": "€",
+      "exchangeRate": 0.25,
+      "isBase": false,
+      "status": "active"
+    },
+    {
+      "code": "AED",
+      "name": "UAE Dirham",
+      "symbol": "د.إ",
+      "exchangeRate": 0.98,
+      "isBase": false,
+      "status": "inactive"
+    }
+  ],
+  "integrations": {
+    "email": {
+      "provider": "SendGrid",
+      "status": "active",
+      "fromEmail": "noreply@oudperfumes.com",
+      "fromName": "Oud Perfumes"
+    },
+    "whatsapp": {
+      "status": "active",
+      "businessNumber": "+966501234567",
+      "apiConnected": true
+    },
+    "socialMedia": {
+      "facebook": "https://facebook.com/oudperfumes",
+      "instagram": "https://instagram.com/oudperfumes",
+      "twitter": "https://twitter.com/oudperfumes"
+    }
+  },
+  "notifications": {
+    "orderConfirmation": {
+      "email": true,
+      "whatsapp": true
+    },
+    "orderShipped": {
+      "email": true,
+      "whatsapp": true
+    },
+    "orderDelivered": {
+      "email": true,
+      "whatsapp": false
+    },
+    "cartAbandonment": {
+      "email": true,
+      "whatsapp": false
+    },
+    "priceDrops": {
+      "email": true,
+      "whatsapp": false
+    },
+    "backInStock": {
+      "email": true,
+      "whatsapp": true
+    }
+  }
+}

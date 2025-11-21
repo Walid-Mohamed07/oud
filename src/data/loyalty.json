@@ -1,0 +1,45 @@
+{
+  "programs": [
+    {
+      "id": "LP-001",
+      "name": "Oud Rewards",
+      "tiers": [
+        { "name": "Bronze", "min_spend": 0, "multiplier": 1, "color": "bg-orange-100 text-orange-800" },
+        { "name": "Silver", "min_spend": 500, "multiplier": 1.5, "color": "bg-slate-200 text-slate-800" },
+        { "name": "Gold", "min_spend": 1500, "multiplier": 2, "color": "bg-yellow-100 text-yellow-800" }
+      ],
+      "active_members": 1250,
+      "points_issued": 150000,
+      "points_redeemed": 45000
+    }
+  ],
+  "gift_cards": [
+    {
+      "id": "GC-8821",
+      "code": "****-****-AB21",
+      "initial_value": 100,
+      "current_balance": 45.5,
+      "recipient": "Sarah Ahmed",
+      "status": "Active",
+      "expiry": "2025-12-31"
+    },
+    {
+      "id": "GC-9932",
+      "code": "****-****-XY99",
+      "initial_value": 50,
+      "current_balance": 50,
+      "recipient": "Mohamed Ali",
+      "status": "Active",
+      "expiry": "2025-11-15"
+    },
+    {
+      "id": "GC-1102",
+      "code": "****-****-ZZ00",
+      "initial_value": 200,
+      "current_balance": 0,
+      "recipient": "Layla Hassan",
+      "status": "Redeemed",
+      "expiry": "2024-12-31"
+    }
+  ]
+}

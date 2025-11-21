@@ -1,0 +1,24 @@
+{
+  "revenue": {
+    "total": 125000,
+    "growth": 12.5,
+    "history": [
+      { "name": "Jan", "value": 4000 },
+      { "name": "Feb", "value": 3000 },
+      { "name": "Mar", "value": 2000 },
+      { "name": "Apr", "value": 2780 },
+      { "name": "May", "value": 1890 },
+      { "name": "Jun", "value": 2390 },
+      { "name": "Jul", "value": 3490 }
+    ]
+  },
+  "orders": {
+    "total": 1420,
+    "growth": 8.2
+  },
+  "customers": {
+    "total": 850,
+    "growth": 4.1
+  },
+  "activeNow": 573
+}

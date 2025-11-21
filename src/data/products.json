@@ -1,0 +1,47 @@
+[
+  {
+    "id": "PROD-001",
+    "name": "Royal Oud Intense",
+    "category": "Men",
+    "price": 450.0,
+    "stock": 120,
+    "status": "Active",
+    "image": "/placeholder.svg?height=50&width=50"
+  },
+  {
+    "id": "PROD-002",
+    "name": "Rose & Musk",
+    "category": "Women",
+    "price": 320.0,
+    "stock": 45,
+    "status": "Active",
+    "image": "/placeholder.svg?height=50&width=50"
+  },
+  {
+    "id": "PROD-003",
+    "name": "Amber Wood",
+    "category": "Unisex",
+    "price": 280.0,
+    "stock": 0,
+    "status": "Out of Stock",
+    "image": "/placeholder.svg?height=50&width=50"
+  },
+  {
+    "id": "PROD-004",
+    "name": "Saffron Night",
+    "category": "Unisex",
+    "price": 550.0,
+    "stock": 12,
+    "status": "Low Stock",
+    "image": "/placeholder.svg?height=50&width=50"
+  },
+  {
+    "id": "PROD-005",
+    "name": "Jasmine Breeze",
+    "category": "Women",
+    "price": 210.0,
+    "stock": 88,
+    "status": "Active",
+    "image": "/placeholder.svg?height=50&width=50"
+  }
+]
