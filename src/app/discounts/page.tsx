@@ -1,24 +1,8 @@
 import { getDiscounts } from "@/lib/api";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Plus, MoreHorizontal, Search, Filter, Tag } from "lucide-react";
+import { Tag, Filter } from "lucide-react";
+import { DiscountsTable } from "@/components/discounts/discounts-table";
+import { CreateDiscountDialog } from "@/components/discounts/create-discount-dialog";
 
 export default async function DiscountsPage() {
   const discounts = await getDiscounts();
@@ -34,10 +18,7 @@ export default async function DiscountsPage() {
             Manage discount codes and automated offers
           </p>
         </div>
-        <Button className="gap-2">
-          <Plus className="h-4 w-4" />
-          Create Discount
-        </Button>
+        <CreateDiscountDialog />
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -87,83 +68,10 @@ export default async function DiscountsPage() {
 
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle>Discount Codes</CardTitle>
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground rtl:left-auto rtl:right-2.5" />
-                <Input
-                  type="search"
-                  placeholder="Search codes..."
-                  className="w-[200px] pl-8 rtl:pl-4 rtl:pr-8"
-                />
-              </div>
-              <Button variant="outline" size="icon">
-                <Filter className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
+          <CardTitle>Discount Codes</CardTitle>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Code</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Value</TableHead>
-                <TableHead>Usage</TableHead>
-                <TableHead>Date Range</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {discounts.map((discount) => (
-                <TableRow key={discount.id}>
-                  <TableCell className="font-medium font-mono">
-                    {discount.code}
-                  </TableCell>
-                  <TableCell>{discount.type}</TableCell>
-                  <TableCell>
-                    {discount.type === "Percentage"
-                      ? `${discount.value}%`
-                      : `$${discount.value}`}
-                  </TableCell>
-                  <TableCell>
-                    {discount.usage_count}
-                    {discount.usage_limit ? ` / ${discount.usage_limit}` : ""}
-                  </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
-                    {discount.start_date}
-                    {discount.end_date
-                      ? ` to ${discount.end_date}`
-                      : " (Ongoing)"}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge status={discount.status} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>Edit Discount</DropdownMenuItem>
-                        <DropdownMenuItem>View Usage</DropdownMenuItem>
-                        <DropdownMenuItem className="text-red-600">
-                          Deactivate
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <DiscountsTable discounts={discounts} />
         </CardContent>
       </Card>
     </div>

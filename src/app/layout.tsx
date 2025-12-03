@@ -22,21 +22,23 @@ export const metadata: Metadata = {
   title: "Oud Dashboard",
   description: "Admin Dashboard for Oud Perfumes",
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    // icon: [
+    //   {
+    //     url: "/oud-logo.jpg",
+    //     media: "(prefers-color-scheme: light)",
+    //   },
+    //   {
+    //     url: "/oud-logo.jpg",
+    //     media: "(prefers-color-scheme: dark)",
+    //   },
+    //   {
+    //     url: "/oud-logo.jpg",
+    //     type: "image/jpg",
+    //   },
+    // ],
+    icon: "/oud-logo.jpg",
+    shortcut: "/oud-logo.jpg", // For older browsers
+    apple: "/oud-logo.jpg",
   },
 };
 

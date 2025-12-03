@@ -8,7 +8,17 @@ import {
 } from "@/components/ui/card";
 import { Overview } from "@/components/dashboard/overview";
 import { RecentOrders } from "@/components/dashboard/recent-orders";
-import { DollarSign, Users, CreditCard, Activity } from "lucide-react";
+import {
+  DollarSign,
+  Users,
+  CreditCard,
+  Activity,
+  TrendingUp,
+  Search,
+} from "lucide-react";
+import { TopSellingProducts } from "@/components/dashboard/top-selling-products";
+import { TopSearchProducts } from "@/components/dashboard/top-search-products";
+import Image from "next/image";
 
 export default async function DashboardPage() {
   const analytics = await getAnalytics();
@@ -76,6 +86,15 @@ export default async function DashboardPage() {
         </Card>
       </div>
 
+      <div className="relative w-full h-72">
+        <Image
+          src="/assets/images/dashboard1.jpg"
+          alt="Dashboard Hero"
+          fill
+          className="object-cover rounded-lg"
+        />
+      </div>
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="col-span-4">
           <CardHeader>
@@ -97,6 +116,37 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             <RecentOrders orders={recentOrders} />
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-primary" />
+              <CardTitle>Top Selling Products</CardTitle>
+            </div>
+            <CardDescription>
+              Best performing products by revenue this month.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <TopSellingProducts products={analytics.topSellingProducts} />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Search className="h-5 w-5 text-primary" />
+              <CardTitle>Top Search Products</CardTitle>
+            </div>
+            <CardDescription>
+              Most searched products and their conversion rates.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <TopSearchProducts products={analytics.topSearchProducts} />
           </CardContent>
         </Card>
       </div>

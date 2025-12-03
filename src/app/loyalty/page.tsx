@@ -1,16 +1,5 @@
 import { getLoyaltyData } from "@/lib/api";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import {
   Card,
   CardContent,
@@ -18,7 +7,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Gift, Trophy, Plus, Search } from "lucide-react";
+import { Gift, Trophy } from "lucide-react";
+import { GiftCardsTab } from "@/components/loyalty/gift-cards-tab";
 
 export default async function LoyaltyPage() {
   const data = await getLoyaltyData();
@@ -130,53 +120,8 @@ export default async function LoyaltyPage() {
         </TabsContent>
 
         <TabsContent value="gift-cards" className="space-y-4">
-          <div className="flex justify-between items-center">
-            <div className="relative w-full max-w-sm">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground rtl:left-auto rtl:right-2.5" />
-              <Input
-                type="search"
-                placeholder="Search gift cards..."
-                className="pl-8 rtl:pl-4 rtl:pr-8"
-              />
-            </div>
-            <Button className="gap-2">
-              <Plus className="h-4 w-4" />
-              Issue Gift Card
-            </Button>
-          </div>
-
-          <Card>
-            <CardContent className="p-0">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Card Code</TableHead>
-                    <TableHead>Recipient</TableHead>
-                    <TableHead>Initial Value</TableHead>
-                    <TableHead>Balance</TableHead>
-                    <TableHead>Expiry</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data.gift_cards.map((card) => (
-                    <TableRow key={card.id}>
-                      <TableCell className="font-mono">{card.code}</TableCell>
-                      <TableCell>{card.recipient}</TableCell>
-                      <TableCell>${card.initial_value}</TableCell>
-                      <TableCell className="font-bold">
-                        ${card.current_balance}
-                      </TableCell>
-                      <TableCell>{card.expiry}</TableCell>
-                      <TableCell>
-                        <StatusBadge status={card.status} />
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+          {/* Use client component for search and actions */}
+          <GiftCardsTab giftCards={data.gift_cards} />
         </TabsContent>
       </Tabs>
     </div>

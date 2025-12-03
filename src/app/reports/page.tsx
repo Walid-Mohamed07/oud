@@ -1,5 +1,4 @@
 import { getReportsData } from "@/lib/api";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -8,14 +7,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Download,
-  TrendingUp,
-  DollarSign,
-  ShoppingCart,
-  Users,
-} from "lucide-react";
+import { TrendingUp, DollarSign, ShoppingCart, Users } from "lucide-react";
 import { Overview } from "@/components/dashboard/overview";
+import { ReportActions } from "@/components/reports/report-actions";
 
 export default async function ReportsPage() {
   const data = await getReportsData();
@@ -31,10 +25,7 @@ export default async function ReportsPage() {
             Comprehensive business insights
           </p>
         </div>
-        <Button variant="outline" className="gap-2 bg-transparent">
-          <Download className="h-4 w-4" />
-          Export Report
-        </Button>
+        <ReportActions />
       </div>
 
       <Tabs defaultValue="sales" className="space-y-4">

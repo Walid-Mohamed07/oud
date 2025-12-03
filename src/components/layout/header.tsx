@@ -27,7 +27,7 @@ export function Header() {
           <Button
             variant="outline"
             size="icon"
-            className="shrink-0 md:hidden bg-transparent"
+            className="shrink-0 md:hidden bg-transparent cursor-pointer"
           >
             <Menu className="h-5 w-5" />
             <span className="sr-only">Toggle navigation</span>
@@ -57,7 +57,12 @@ export function Header() {
         </form>
       </div>
 
-      <Button variant="ghost" size="icon" onClick={toggleTheme}>
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={toggleTheme}
+        className="cursor-pointer"
+      >
         {theme === "light" ? (
           <Moon className="h-5 w-5" />
         ) : (
@@ -68,38 +73,54 @@ export function Header() {
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" className="cursor-pointer">
             <Globe className="h-5 w-5" />
             <span className="sr-only">Switch Language</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => setLanguage("en")}>
+          <DropdownMenuItem
+            onClick={() => setLanguage("en")}
+            className="cursor-pointer"
+          >
             English {language === "en" && "✓"}
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setLanguage("ar")}>
+          <DropdownMenuItem
+            onClick={() => setLanguage("ar")}
+            className="cursor-pointer"
+          >
             العربية {language === "ar" && "✓"}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <Button variant="ghost" size="icon" className="relative">
+      <Button variant="ghost" size="icon" className="relative cursor-pointer">
         <Bell className="h-5 w-5" />
         <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-600" />
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="secondary" size="icon" className="rounded-full">
+          <Button
+            variant="secondary"
+            size="icon"
+            className="rounded-full cursor-pointer"
+          >
             <CircleUser className="h-5 w-5" />
             <span className="sr-only">Toggle user menu</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>{t("my_account")}</DropdownMenuLabel>
+          <DropdownMenuLabel className="cursor-pointer">
+            {t("my_account")}
+          </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>{t("settings")}</DropdownMenuItem>
+          <DropdownMenuItem className="cursor-pointer">
+            {t("settings")}
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>{t("logout")}</DropdownMenuItem>
+          <DropdownMenuItem className="cursor-pointer">
+            {t("logout")}
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

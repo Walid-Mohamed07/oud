@@ -3,13 +3,34 @@
     "total": 125000,
     "growth": 12.5,
     "history": [
-      { "name": "Jan", "value": 4000 },
-      { "name": "Feb", "value": 3000 },
-      { "name": "Mar", "value": 2000 },
-      { "name": "Apr", "value": 2780 },
-      { "name": "May", "value": 1890 },
-      { "name": "Jun", "value": 2390 },
-      { "name": "Jul", "value": 3490 }
+      {
+        "name": "Jan",
+        "value": 4000
+      },
+      {
+        "name": "Feb",
+        "value": 3000
+      },
+      {
+        "name": "Mar",
+        "value": 2000
+      },
+      {
+        "name": "Apr",
+        "value": 2780
+      },
+      {
+        "name": "May",
+        "value": 1890
+      },
+      {
+        "name": "Jun",
+        "value": 2390
+      },
+      {
+        "name": "Jul",
+        "value": 3490
+      }
     ]
   },
   "orders": {
@@ -20,5 +41,79 @@
     "total": 850,
     "growth": 4.1
   },
-  "activeNow": 573
+  "activeNow": 573,
+  "topSellingProducts": [
+    {
+      "id": 1,
+      "name": "Royal Oud",
+      "image": "/placeholder.svg?height=40&width=40",
+      "sales": 342,
+      "revenue": 51300,
+      "trend": 12.5
+    },
+    {
+      "id": 2,
+      "name": "Amber Nights",
+      "image": "/placeholder.svg?height=40&width=40",
+      "sales": 289,
+      "revenue": 28900,
+      "trend": 8.2
+    },
+    {
+      "id": 3,
+      "name": "Musk Al Madinah",
+      "image": "/placeholder.svg?height=40&width=40",
+      "sales": 256,
+      "revenue": 32000,
+      "trend": 15.3
+    },
+    {
+      "id": 4,
+      "name": "Saffron Elixir",
+      "image": "/placeholder.svg?height=40&width=40",
+      "sales": 198,
+      "revenue": 29700,
+      "trend": -2.1
+    },
+    {
+      "id": 5,
+      "name": "Rose Taifi",
+      "image": "/placeholder.svg?height=40&width=40",
+      "sales": 176,
+      "revenue": 21120,
+      "trend": 5.8
+    }
+  ],
+  "topSearchProducts": [
+    {
+      "id": 1,
+      "name": "Royal Oud",
+      "searches": 1250,
+      "conversion": 27.4
+    },
+    {
+      "id": 2,
+      "name": "Bakhoor Collection",
+      "searches": 980,
+      "conversion": 18.2
+    },
+    {
+      "id": 3,
+      "name": "Amber Nights",
+      "searches": 856,
+      "conversion": 33.8
+    },
+    {
+      "id": 4,
+      "name": "Musk Premium",
+      "searches": 742,
+      "conversion": 22.1
+    },
+    {
+      "id": 5,
+      "name": "Oud Gift Set",
+      "searches": 698,
+      "conversion": 45.2
+    }
+  ]
 }
