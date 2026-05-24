@@ -1,19 +1,21 @@
-"use client"
+"use client";
 
-import type React from "react"
-import { createContext, useContext, useState, useEffect } from "react"
+import type React from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
-type Language = "en" | "ar"
-type Direction = "ltr" | "rtl"
+type Language = "en" | "ar";
+type Direction = "ltr" | "rtl";
 
 interface LanguageContextType {
-  language: Language
-  direction: Direction
-  setLanguage: (lang: Language) => void
-  t: (key: string) => string
+  language: Language;
+  direction: Direction;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
 }
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
+const LanguageContext = createContext<LanguageContextType | undefined>(
+  undefined
+);
 
 // Simple dictionary for MVP
 const translations: Record<Language, Record<string, string>> = {
@@ -21,7 +23,7 @@ const translations: Record<Language, Record<string, string>> = {
     dashboard: "Dashboard",
     products: "Products",
     orders: "Orders",
-    customers: "Customers",
+    users: "Users",
     inventory: "Inventory",
     discounts: "Discounts",
     loyalty: "Loyalty & Gifts",
@@ -39,7 +41,7 @@ const translations: Record<Language, Record<string, string>> = {
     dashboard: "لوحة التحكم",
     products: "المنتجات",
     orders: "الطلبات",
-    customers: "العملاء",
+    users: "المستخدمين",
     inventory: "المخزون",
     discounts: "الخصومات",
     loyalty: "الولاء والهدايا",
@@ -53,44 +55,47 @@ const translations: Record<Language, Record<string, string>> = {
     logout: "تسجيل خروج",
     my_account: "حسابي",
   },
-}
+};
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en")
-  const [direction, setDirection] = useState<Direction>("ltr")
+  const [language, setLanguage] = useState<Language>("en");
+  const [direction, setDirection] = useState<Direction>("ltr");
 
   useEffect(() => {
-    const savedLang = localStorage.getItem("language") as Language
+    const savedLang = localStorage.getItem("language") as Language;
     if (savedLang) {
-      setLanguage(savedLang)
-      setDirection(savedLang === "ar" ? "rtl" : "ltr")
-      document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr"
-      document.documentElement.lang = savedLang
+      setLanguage(savedLang);
+      setDirection(savedLang === "ar" ? "rtl" : "ltr");
+      document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = savedLang;
     }
-  }, [])
+  }, []);
 
   const handleSetLanguage = (lang: Language) => {
-    setLanguage(lang)
-    const dir = lang === "ar" ? "rtl" : "ltr"
-    setDirection(dir)
-    localStorage.setItem("language", lang)
-    document.documentElement.dir = dir
-    document.documentElement.lang = lang
-  }
+    setLanguage(lang);
+    const dir = lang === "ar" ? "rtl" : "ltr";
+    setDirection(dir);
+    localStorage.setItem("language", lang);
+    document.documentElement.dir = dir;
+    document.documentElement.lang = lang;
+  };
 
   const t = (key: string) => {
-    return translations[language][key] || key
-  }
+    return translations[language][key] || key;
+  };
 
   return (
-    <LanguageContext.Provider value={{ language, direction, setLanguage: handleSetLanguage, t }}>
+    <LanguageContext.Provider
+      value={{ language, direction, setLanguage: handleSetLanguage, t }}
+    >
       {children}
     </LanguageContext.Provider>
-  )
+  );
 }
 
 export const useLanguage = () => {
-  const context = useContext(LanguageContext)
-  if (!context) throw new Error("useLanguage must be used within a LanguageProvider")
-  return context
-}
+  const context = useContext(LanguageContext);
+  if (!context)
+    throw new Error("useLanguage must be used within a LanguageProvider");
+  return context;
+};

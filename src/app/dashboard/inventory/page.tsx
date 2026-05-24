@@ -1,4 +1,6 @@
-import { getInventory } from "@/lib/api";
+"use client";
+
+import { useInventory } from "@/hooks/useInventory";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,8 +12,12 @@ import {
 import { AlertTriangle, Package, TrendingDown, Download } from "lucide-react";
 import { InventoryTable } from "@/components/inventory/inventory-table";
 
-export default async function InventoryPage() {
-  const inventory = await getInventory();
+export default function InventoryPage() {
+  const { data: inventory = [], isLoading } = useInventory();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
   const lowStockItems = inventory.filter((item) => item.status === "Low Stock");
   const outOfStockItems = inventory.filter(

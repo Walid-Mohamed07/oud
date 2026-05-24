@@ -1,5 +1,8 @@
 "use client";
 
+import { useAuthStore } from "@/store/useAuthStore";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import Link from "next/link";
 import { CircleUser, Menu, Search, Bell, Globe, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,9 +19,29 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useLanguage } from "@/components/providers/language-provider";
 import { useTheme } from "@/components/providers/theme-provider";
 
-export function Header() {
+export function DashboardHeader() {
   const { setLanguage, language, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const router = useRouter();
+  const { user, logout, setUser } = useAuthStore();
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    console.log({ storedUser });
+    console.log({ user });
+
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    } else if (!user) {
+      // router.push("/login");
+    }
+  }, [user, router, setUser]);
+
+  const handleLogout = () => {
+    // logout();
+    // localStorage.removeItem("user");
+    // router.push("/login");
+  };
 
   return (
     <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
@@ -111,14 +134,15 @@ export function Header() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuLabel className="cursor-pointer">
-            {t("my_account")}
+            {/* {t("my_account")} */}
+            {user && <p className="text-sm">{user.name}</p>}
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem className="cursor-pointer">
             {t("settings")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem className="cursor-pointer">
+          <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>
             {t("logout")}
           </DropdownMenuItem>
         </DropdownMenuContent>

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Providers from "../providers";
-import "antd/dist/reset.css";
+// import "antd/dist/reset.css";
 import "../styles/globals.css";
-import { Sidebar } from "@/components/layout/sidebar";
-import { Header } from "@/components/layout/header";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
@@ -54,17 +52,7 @@ export default function RootLayout({
       >
         <Providers>
           <ThemeProvider>
-            <LanguageProvider>
-              <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-                <Sidebar />
-                <div className="flex flex-col">
-                  <Header />
-                  <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-                    {children}
-                  </main>
-                </div>
-              </div>
-            </LanguageProvider>
+            <LanguageProvider>{children}</LanguageProvider>
           </ThemeProvider>
         </Providers>
       </body>

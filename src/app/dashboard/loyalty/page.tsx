@@ -1,4 +1,6 @@
-import { getLoyaltyData } from "@/lib/api";
+"use client";
+
+import { useLoyaltyData } from "@/hooks/useLoyaltyData";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
@@ -10,8 +12,13 @@ import {
 import { Gift, Trophy } from "lucide-react";
 import { GiftCardsTab } from "@/components/loyalty/gift-cards-tab";
 
-export default async function LoyaltyPage() {
-  const data = await getLoyaltyData();
+export default function LoyaltyPage() {
+  const { data, isLoading } = useLoyaltyData();
+
+  if (isLoading || !data) {
+    return <div>Loading...</div>;
+  }
+
   const program = data.programs[0];
 
   return (

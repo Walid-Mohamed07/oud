@@ -1,11 +1,17 @@
-import { getDiscounts } from "@/lib/api";
+"use client";
+
+import { useDiscounts } from "@/hooks/useDiscounts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tag, Filter } from "lucide-react";
 import { DiscountsTable } from "@/components/discounts/discounts-table";
 import { CreateDiscountDialog } from "@/components/discounts/create-discount-dialog";
 
-export default async function DiscountsPage() {
-  const discounts = await getDiscounts();
+export default function DiscountsPage() {
+  const { data: discounts = [], isLoading } = useDiscounts();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="flex flex-col gap-4 md:gap-8">

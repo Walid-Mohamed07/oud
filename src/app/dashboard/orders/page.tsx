@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getOrders } from "@/lib/api";
+import { useOrders } from "@/hooks/useOrders";
 import {
   Card,
   CardContent,
@@ -64,19 +64,11 @@ type Order = {
 };
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: orders = [], isLoading } = useOrders();
   const [detailsDialogOpen, setDetailsDialogOpen] = useState(false);
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [newStatus, setNewStatus] = useState("");
-
-  useEffect(() => {
-    getOrders().then((data) => {
-      setOrders(data);
-      setLoading(false);
-    });
-  }, []);
 
   const handleViewDetails = (order: Order) => {
     // Mock additional order details
@@ -101,11 +93,11 @@ export default function OrdersPage() {
   const handleConfirmStatusUpdate = () => {
     if (!selectedOrder) return;
 
-    setOrders(
-      orders.map((o) =>
-        o.id === selectedOrder.id ? { ...o, status: newStatus } : o
-      )
-    );
+    // setOrders(
+    //   orders.map((o) =>
+    //     o.id === selectedOrder.id ? { ...o, status: newStatus } : o
+    //   )
+    // );
     setStatusDialogOpen(false);
     // toast({
     //   title: "Order Status Updated",
@@ -113,7 +105,7 @@ export default function OrdersPage() {
     // });
   };
 
-  if (loading) {
+  if (isLoading) {
     return <div>Loading...</div>;
   }
 

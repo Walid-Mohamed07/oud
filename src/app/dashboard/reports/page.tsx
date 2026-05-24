@@ -1,4 +1,6 @@
-import { getReportsData } from "@/lib/api";
+"use client";
+
+import { useReportsData } from "@/hooks/useReportsData";
 import {
   Card,
   CardContent,
@@ -11,8 +13,12 @@ import { TrendingUp, DollarSign, ShoppingCart, Users } from "lucide-react";
 import { Overview } from "@/components/dashboard/overview";
 import { ReportActions } from "@/components/reports/report-actions";
 
-export default async function ReportsPage() {
-  const data = await getReportsData();
+export default function ReportsPage() {
+  const { data, isLoading } = useReportsData();
+
+  if (isLoading || !data) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="flex flex-col gap-4 md:gap-8">
@@ -140,7 +146,7 @@ export default async function ReportsPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-8">
-                {data.customer_acquisition.map((channel) => (
+                {data.user_acquisition.map((channel) => (
                   <div key={channel.source} className="flex items-center">
                     <div className="ml-4 space-y-1 flex-1">
                       <p className="text-sm font-medium leading-none">

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { getProducts } from "@/lib/api";
+import { useProducts } from "@/hooks/useProducts";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -72,20 +72,12 @@ type Product = {
 };
 
 export default function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: products = [], isLoading } = useProducts();
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isUpdateSuccess, setIsUpdateSuccess] = useState(false);
   const [isDeleteSuccess, setIsDeleteSuccess] = useState(false);
-
-  useEffect(() => {
-    getProducts().then((data) => {
-      setProducts(data);
-      setLoading(false);
-    });
-  }, []);
 
   const handleEdit = (product: Product) => {
     setSelectedProduct(product);
@@ -95,9 +87,9 @@ export default function ProductsPage() {
   const handleSaveProduct = () => {
     if (!selectedProduct) return;
 
-    setProducts(
-      products.map((p) => (p.id === selectedProduct.id ? selectedProduct : p))
-    );
+    //setProducts(
+    //  products.map((p) => (p.id === selectedProduct.id ? selectedProduct : p))
+    //);
     setEditDialogOpen(false);
     setIsUpdateSuccess(true);
     setTimeout(() => setIsUpdateSuccess(false), 3000);
@@ -111,21 +103,21 @@ export default function ProductsPage() {
   const handleConfirmDelete = () => {
     if (!selectedProduct) return;
 
-    setProducts(products.filter((p) => p.id !== selectedProduct.id));
+    //setProducts(products.filter((p) => p.id !== selectedProduct.id));
     setDeleteDialogOpen(false);
     setIsDeleteSuccess(true);
     setTimeout(() => setIsDeleteSuccess(false), 3000);
     setSelectedProduct(null);
   };
 
-  if (loading) {
+  if (isLoading) {
     return <div>Loading...</div>;
   }
 
   return (
     <>
       <div className="flex flex-col gap-4">
-        <SuccessToast
+        {/* <SuccessToast
           successMsg={
             isUpdateSuccess
               ? `${selectedProduct!.name} has been updated successfully.`
@@ -138,7 +130,7 @@ export default function ProductsPage() {
               ? `${selectedProduct!.name} has been removed from inventory.`
               : ""
           }
-        />
+        /> */}
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-semibold md:text-2xl">Products</h1>
           <ProductActions />
@@ -172,7 +164,7 @@ export default function ProductsPage() {
               <TableBody>
                 {products.map((product) => (
                   <TableRow key={product.id}>
-                    <TableCell className="hidden sm:table-cell">
+                    <TableCell className="hidden sm:table-cell justify-items-center">
                       <Image
                         alt="Product image"
                         className="aspect-square rounded-md object-cover"

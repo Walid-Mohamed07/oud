@@ -13,7 +13,7 @@
     { "name": "Amber Night", "sales": 210, "revenue": 18900 },
     { "name": "Rose Taif", "sales": 180, "revenue": 12600 }
   ],
-  "customer_acquisition": [
+  "user_acquisition": [
     { "source": "Social Media", "value": 45 },
     { "source": "Direct", "value": 25 },
     { "source": "Search", "value": 20 },

@@ -1,8 +1,8 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import type { Order } from "@/lib/api"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { Order } from "@/lib/api";
 
 interface RecentOrdersProps {
-  orders: Order[]
+  orders: Order[];
 }
 
 export function RecentOrders({ orders }: RecentOrdersProps) {
@@ -12,15 +12,17 @@ export function RecentOrders({ orders }: RecentOrdersProps) {
         <div key={order.id} className="flex items-center">
           <Avatar className="h-9 w-9">
             <AvatarImage src="/avatars/01.png" alt="Avatar" />
-            <AvatarFallback>{order.customer.substring(0, 2).toUpperCase()}</AvatarFallback>
+            <AvatarFallback>
+              {order.user.substring(0, 2).toUpperCase()}
+            </AvatarFallback>
           </Avatar>
           <div className="ml-4 space-y-1">
-            <p className="text-sm font-medium leading-none">{order.customer}</p>
+            <p className="text-sm font-medium leading-none">{order.user}</p>
             <p className="text-sm text-muted-foreground">{order.id}</p>
           </div>
           <div className="ml-auto font-medium">+${order.amount.toFixed(2)}</div>
         </div>
       ))}
     </div>
-  )
+  );
 }

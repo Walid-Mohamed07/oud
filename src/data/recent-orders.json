@@ -1,28 +1,28 @@
 [
   {
     "id": "ORD-7721",
-    "customer": "Ahmed Al-Sayed",
+    "user": "Ahmed Al-Sayed",
     "amount": 450.0,
     "status": "Completed",
     "date": "2023-11-20"
   },
   {
     "id": "ORD-7722",
-    "customer": "Sarah Johnson",
+    "user": "Sarah Johnson",
     "amount": 120.0,
     "status": "Processing",
     "date": "2023-11-20"
   },
   {
     "id": "ORD-7723",
-    "customer": "Mohammed Ali",
+    "user": "Mohammed Ali",
     "amount": 890.0,
     "status": "Pending",
     "date": "2023-11-19"
   },
   {
     "id": "ORD-7724",
-    "customer": "Layla Hassan",
+    "user": "Layla Hassan",
     "amount": 320.0,
     "status": "Completed",
     "date": "2023-11-19"

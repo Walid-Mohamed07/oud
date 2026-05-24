@@ -29,17 +29,18 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export function CustomerActions() {
+export function UserActions() {
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
 
-  // Add Customer form state
-  const [customerForm, setCustomerForm] = useState({
+  // Add User form state
+  const [userForm, setUserForm] = useState({
     name: "",
     email: "",
     phone: "",
     country: "",
     tier: "Bronze",
+    role: "User",
   });
 
   // Filter state
@@ -50,23 +51,24 @@ export function CustomerActions() {
     spentMax: "",
   });
 
-  const handleAddCustomer = () => {
-    if (!customerForm.name || !customerForm.email) {
+  const handleAddUser = () => {
+    if (!userForm.name || !userForm.email) {
       toast.error("Validation Error", {
         description: "Please fill in name and email.",
       });
       return;
     }
 
-    toast.success("Customer Added", {
-      description: `"${customerForm.name}" has been added successfully.`,
+    toast.success("User Added", {
+      description: `"${userForm.name}" has been added successfully.`,
     });
-    setCustomerForm({
+    setUserForm({
       name: "",
       email: "",
       phone: "",
       country: "",
       tier: "Bronze",
+      role: "User",
     });
     setAddDialogOpen(false);
   };
@@ -100,7 +102,7 @@ export function CustomerActions() {
     toast("Filters Applied", {
       description: activeFilters.length
         ? `Filtering by: ${activeFilters.join(", ")}`
-        : "Showing all customers",
+        : "Showing all users",
     });
     setFilterOpen(false);
   };
@@ -108,14 +110,14 @@ export function CustomerActions() {
   const handleClearFilters = () => {
     setFilters({ tiers: [], countries: [], spentMin: "", spentMax: "" });
     toast("Filters Cleared", {
-      description: "Showing all customers.",
+      description: "Showing all users.",
     });
     setFilterOpen(false);
   };
 
   const handleExport = () => {
     toast("Export Started", {
-      description: "Customer list is being exported as CSV.",
+      description: "User list is being exported as CSV.",
     });
   };
 
@@ -148,9 +150,9 @@ export function CustomerActions() {
         <PopoverContent className="w-80" align="end">
           <div className="grid gap-4">
             <div className="space-y-2">
-              <h4 className="font-medium leading-none">Filter Customers</h4>
+              <h4 className="font-medium leading-none">Filter Users</h4>
               <p className="text-sm text-muted-foreground">
-                Narrow down your customer list
+                Narrow down your user list
               </p>
             </div>
 
@@ -261,33 +263,33 @@ export function CustomerActions() {
         </span>
       </Button>
 
-      {/* Add Customer Dialog */}
+      {/* Add User Dialog */}
       <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
         <DialogTrigger asChild>
           <Button size="sm" className="h-8 gap-1">
             <UserPlus className="h-3.5 w-3.5" />
             <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-              Add Customer
+              Add User
             </span>
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[450px]">
           <DialogHeader>
-            <DialogTitle>Add New Customer</DialogTitle>
+            <DialogTitle>Add New User</DialogTitle>
             <DialogDescription>
-              Create a new customer profile manually.
+              Create a new user profile manually.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="cust-name">Full Name *</Label>
+                <Label htmlFor="user-name">Full Name *</Label>
                 <Input
-                  id="cust-name"
+                  id="user-name"
                   placeholder="Ahmed Al-Rashid"
-                  value={customerForm.name}
+                  value={userForm.name}
                   onChange={(e) =>
-                    setCustomerForm((prev) => ({
+                    setUserForm((prev) => ({
                       ...prev,
                       name: e.target.value,
                     }))
@@ -295,14 +297,14 @@ export function CustomerActions() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cust-email">Email *</Label>
+                <Label htmlFor="user-email">Email *</Label>
                 <Input
-                  id="cust-email"
+                  id="user-email"
                   type="email"
                   placeholder="ahmed@example.com"
-                  value={customerForm.email}
+                  value={userForm.email}
                   onChange={(e) =>
-                    setCustomerForm((prev) => ({
+                    setUserForm((prev) => ({
                       ...prev,
                       email: e.target.value,
                     }))
@@ -312,13 +314,13 @@ export function CustomerActions() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="cust-phone">Phone</Label>
+                <Label htmlFor="user-phone">Phone</Label>
                 <Input
-                  id="cust-phone"
+                  id="user-phone"
                   placeholder="+971 50 123 4567"
-                  value={customerForm.phone}
+                  value={userForm.phone}
                   onChange={(e) =>
-                    setCustomerForm((prev) => ({
+                    setUserForm((prev) => ({
                       ...prev,
                       phone: e.target.value,
                     }))
@@ -326,14 +328,14 @@ export function CustomerActions() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cust-country">Country</Label>
+                <Label htmlFor="user-country">Country</Label>
                 <Select
-                  value={customerForm.country}
+                  value={userForm.country}
                   onValueChange={(value) =>
-                    setCustomerForm((prev) => ({ ...prev, country: value }))
+                    setUserForm((prev) => ({ ...prev, country: value }))
                   }
                 >
-                  <SelectTrigger id="cust-country">
+                  <SelectTrigger id="user-country">
                     <SelectValue placeholder="Select country" />
                   </SelectTrigger>
                   <SelectContent>
@@ -348,14 +350,14 @@ export function CustomerActions() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="cust-tier">Initial Loyalty Tier</Label>
+              <Label htmlFor="user-tier">Initial Loyalty Tier</Label>
               <Select
-                value={customerForm.tier}
+                value={userForm.tier}
                 onValueChange={(value) =>
-                  setCustomerForm((prev) => ({ ...prev, tier: value }))
+                  setUserForm((prev) => ({ ...prev, tier: value }))
                 }
               >
-                <SelectTrigger id="cust-tier">
+                <SelectTrigger id="user-tier">
                   <SelectValue placeholder="Select tier" />
                 </SelectTrigger>
                 <SelectContent>
@@ -365,12 +367,30 @@ export function CustomerActions() {
                 </SelectContent>
               </Select>
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="user-role">Role</Label>
+              <Select
+                value={userForm.role}
+                onValueChange={(value) =>
+                  setUserForm((prev) => ({ ...prev, role: value }))
+                }
+              >
+                <SelectTrigger id="user-role">
+                  <SelectValue placeholder="Select role" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Admin">Admin</SelectItem>
+                  <SelectItem value="Manager">Manager</SelectItem>
+                  <SelectItem value="User">User</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setAddDialogOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={handleAddCustomer}>Add Customer</Button>
+            <Button onClick={handleAddUser}>Add User</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
